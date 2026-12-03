@@ -1,0 +1,1400 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manav D. Patel — Corporate, Commercial &amp; Disputes</title>
+  <meta name="description" content="Personal legal portfolio of Manav D. Patel, third-year BA LL.B. (Hons.) student at the Faculty of Law, MSU Baroda focusing on Corporate Law, M&amp;A, IBC, Commercial Contracts, and Dispute Resolution." />
+
+  <!-- Google Fonts: Newsreader (Editorial Serif), Inter (Body/UI), IBM Plex Mono (Metadata) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            alabaster: '#F7F5F0',
+            warmWhite: '#FCFBF8',
+            stoneSoft: '#EFECE4',
+            ink: '#16171A',
+            slateMeta: '#5A5F69',
+            racingGreen: '#1B4332',
+            sageTint: '#E6EFE9',
+            hairline: '#DCD8CE',
+          },
+          fontFamily: {
+            serif: ['Newsreader', 'Georgia', 'serif'],
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['"IBM Plex Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          maxWidth: {
+            editorial: '1080px',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* =========================================================================
+       BASE TYPOGRAPHY & SURFACE REFINEMENT
+       ========================================================================= */
+    body {
+      background-color: #F7F5F0;
+      color: #16171A;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* =========================================================================
+       ANIMATED EDITORIAL UNDERLINE & ACTIVE NAV SCROLL-SPY
+       ========================================================================= */
+    .editorial-link {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+    }
+    .editorial-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -3px;
+      width: 100%;
+      height: 1.5px;
+      background-color: #1B4332;
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .editorial-link:hover::after,
+    .editorial-link:focus-visible::after,
+    .editorial-link.nav-active::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+    .editorial-link.nav-active {
+      color: #1B4332;
+      font-weight: 500;
+    }
+
+    /* =========================================================================
+       STAGGERED HERO ENTRANCE ANIMATIONS (On Page Load)
+       ========================================================================= */
+    @keyframes heroFadeUp {
+      0% {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero-enter {
+      opacity: 0;
+      animation: heroFadeUp 720ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .hero-delay-1 { animation-delay: 60ms; }
+    .hero-delay-2 { animation-delay: 160ms; }
+    .hero-delay-3 { animation-delay: 260ms; }
+    .hero-delay-4 { animation-delay: 360ms; }
+    .hero-delay-5 { animation-delay: 460ms; }
+    .hero-delay-6 { animation-delay: 560ms; }
+
+    /* Gentle bobbing animation for scroll cue */
+    @keyframes gentleBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(4px); }
+    }
+    .bob-cue {
+      display: inline-block;
+      animation: gentleBob 2.2s ease-in-out infinite;
+    }
+
+    /* =========================================================================
+       SCROLL-TRIGGERED REVEALS (With Stagger Support)
+       ========================================================================= */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 540ms cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 540ms cubic-bezier(0.16, 1, 0.3, 1);
+      transition-delay: var(--reveal-delay, 0ms);
+      will-change: opacity, transform;
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =========================================================================
+       CARD MICRO-INTERACTIONS & SKILL FILTER TRANSITIONS
+       ========================================================================= */
+    .editorial-card {
+      transition: transform 260ms cubic-bezier(0.16, 1, 0.3, 1),
+                  border-color 260ms ease,
+                  box-shadow 260ms ease;
+    }
+    .editorial-card:hover {
+      transform: translateY(-2px);
+      border-color: #1B4332;
+      box-shadow: 0 8px 24px -16px rgba(27, 67, 50, 0.18);
+    }
+
+    .skill-card {
+      transition: opacity 280ms cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 280ms cubic-bezier(0.16, 1, 0.3, 1),
+                  border-color 260ms ease,
+                  box-shadow 260ms ease;
+    }
+    .skill-card.filtering-out {
+      opacity: 0;
+      transform: scale(0.98) translateY(6px);
+    }
+
+    /* Sliding arrow transition on Work rows */
+    .work-row .work-arrow {
+      display: inline-block;
+      transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1), color 240ms ease;
+    }
+    .work-row:hover .work-arrow {
+      transform: translateX(4px);
+      color: #1B4332;
+    }
+
+    /* =========================================================================
+       SLIDE-OVER READING DRAWER & MOBILE NAV DRAWER
+       ========================================================================= */
+    .drawer-panel {
+      transform: translateX(100%);
+      transition: transform 340ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .drawer-open .drawer-panel {
+      transform: translateX(0);
+    }
+    .drawer-backdrop {
+      opacity: 0;
+      transition: opacity 280ms ease;
+    }
+    .drawer-open .drawer-backdrop {
+      opacity: 1;
+    }
+
+    /* Respect reduced-motion preferences */
+    @media (prefers-reduced-motion: reduce) {
+      .hero-enter,
+      .reveal,
+      .bob-cue {
+        animation: none !important;
+        transition: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+
+    /* =========================================================================
+       PRINTABLE EXECUTIVE CV MODAL STYLESHEET
+       ========================================================================= */
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        color: #111111 !important;
+        font-size: 10.5pt !important;
+        line-height: 1.45 !important;
+      }
+      #reading-progress,
+      #site-header,
+      #mobile-drawer-root,
+      #drawer-root,
+      #toast-notification,
+      .no-print {
+        display: none !important;
+      }
+      body.printing-cv main,
+      body.printing-cv footer {
+        display: none !important;
+      }
+      #cv-modal {
+        position: static !important;
+        display: block !important;
+        background: transparent !important;
+        padding: 0 !important;
+      }
+      #cv-modal-backdrop {
+        display: none !important;
+      }
+      #cv-modal-card {
+        box-shadow: none !important;
+        border: none !important;
+        max-width: 100% !important;
+        max-height: none !important;
+        overflow: visible !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        background: #FFFFFF !important;
+      }
+      .reveal,
+      .hero-enter {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-alabaster text-ink selection:bg-racingGreen selection:text-alabaster">
+
+  <!-- Fixed 2px British Racing Green Reading Progress Bar -->
+  <div id="reading-progress" class="fixed top-0 left-0 h-[2px] bg-racingGreen z-50 transition-[width] duration-75 ease-out" style="width: 0%;" aria-hidden="true"></div>
+
+  <!-- Sticky Navigation Header -->
+  <header id="site-header" class="sticky top-0 z-40 bg-alabaster/95 backdrop-blur-md border-b border-hairline">
+    <div class="max-w-editorial mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+      <!-- Left: Name Anchor -->
+      <a href="#top" class="font-mono text-xs sm:text-[13px] tracking-[0.14em] uppercase font-medium text-ink hover:text-racingGreen transition-colors">
+        Manav D. Patel
+      </a>
+
+      <!-- Right: Desktop Navigation with Scroll-Spy -->
+      <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-7">
+        <a href="#about" data-nav-link="about" class="editorial-link text-sm text-slateMeta hover:text-ink transition-colors">About</a>
+        <a href="#experience" data-nav-link="experience" class="editorial-link text-sm text-slateMeta hover:text-ink transition-colors">Experience</a>
+        <a href="#skills" data-nav-link="skills" class="editorial-link text-sm text-slateMeta hover:text-ink transition-colors">Skills</a>
+        <a href="#work" data-nav-link="work" class="editorial-link text-sm text-slateMeta hover:text-ink transition-colors">Work</a>
+        <a href="#education" data-nav-link="education" class="editorial-link text-sm text-slateMeta hover:text-ink transition-colors">Education</a>
+        <a href="#contact" data-nav-link="contact" class="editorial-link text-sm text-slateMeta hover:text-ink transition-colors">Contact</a>
+        <button type="button" onclick="openCvModal()" class="ml-1 px-3.5 py-1.5 font-mono text-xs tracking-wider uppercase border border-ink text-ink rounded-sm hover:bg-racingGreen hover:border-racingGreen hover:text-alabaster transition-colors">
+          CV &#8599;
+        </button>
+      </nav>
+
+      <!-- Right: Mobile Controls -->
+      <div class="flex md:hidden items-center gap-2.5">
+        <button type="button" onclick="openCvModal()" class="px-3 py-1.5 font-mono text-[11px] tracking-wider uppercase border border-hairline bg-warmWhite text-ink rounded-sm hover:border-racingGreen transition-colors">
+          CV &#8599;
+        </button>
+        <button id="mobile-menu-open-btn" type="button" onclick="openMobileDrawer()" aria-label="Open navigation menu" class="px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider border border-ink text-ink rounded-sm hover:bg-ink hover:text-alabaster transition-colors">
+          Menu
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Slide-Out Mobile Navigation Drawer -->
+  <div id="mobile-drawer-root" class="fixed inset-0 z-50 hidden md:hidden" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
+    <div onclick="closeMobileDrawer()" class="drawer-backdrop fixed inset-0 bg-ink/40 backdrop-blur-[2px]"></div>
+    <div class="drawer-panel fixed inset-y-0 right-0 w-72 max-w-[82vw] bg-alabaster border-l border-hairline shadow-2xl flex flex-col">
+      <div class="px-6 h-16 border-b border-hairline flex items-center justify-between">
+        <span class="font-mono text-xs uppercase tracking-[0.14em] text-racingGreen">Navigation</span>
+        <button type="button" onclick="closeMobileDrawer()" class="px-2.5 py-1 font-mono text-xs uppercase tracking-wider border border-hairline text-ink rounded-sm">
+          Close
+        </button>
+      </div>
+      <nav class="p-6 flex flex-col space-y-4 flex-1">
+        <a href="#about" onclick="closeMobileDrawer()" class="font-mono text-xs uppercase tracking-[0.14em] text-ink hover:text-racingGreen py-1.5 border-b border-hairline/70">01 / About</a>
+        <a href="#experience" onclick="closeMobileDrawer()" class="font-mono text-xs uppercase tracking-[0.14em] text-ink hover:text-racingGreen py-1.5 border-b border-hairline/70">02 / Experience</a>
+        <a href="#skills" onclick="closeMobileDrawer()" class="font-mono text-xs uppercase tracking-[0.14em] text-ink hover:text-racingGreen py-1.5 border-b border-hairline/70">03 / Skills</a>
+        <a href="#work" onclick="closeMobileDrawer()" class="font-mono text-xs uppercase tracking-[0.14em] text-ink hover:text-racingGreen py-1.5 border-b border-hairline/70">04 / Selected Work</a>
+        <a href="#education" onclick="closeMobileDrawer()" class="font-mono text-xs uppercase tracking-[0.14em] text-ink hover:text-racingGreen py-1.5 border-b border-hairline/70">05 / Education</a>
+        <a href="#contact" onclick="closeMobileDrawer()" class="font-mono text-xs uppercase tracking-[0.14em] text-ink hover:text-racingGreen py-1.5 border-b border-hairline/70">06 / Contact</a>
+      </nav>
+      <div class="p-6 border-t border-hairline bg-stoneSoft/60">
+        <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-slateMeta mb-1">Direct Email</p>
+        <button type="button" onclick="copyEmail(); closeMobileDrawer();" class="font-mono text-xs text-racingGreen underline underline-offset-4 break-all text-left">
+          manavpatel.esq@outlook.com
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MAIN EDITORIAL DOSSIER
+       ========================================================================= -->
+  <main id="top" class="max-w-editorial mx-auto px-5 sm:px-8">
+
+    <!-- =======================================================================
+         HERO SECTION (Strictly Separated Zones)
+         ======================================================================= -->
+    <section class="pt-10 sm:pt-14 pb-14 sm:pb-20 border-b border-hairline">
+
+      <!-- ZONE 1: Top Meta Bar (Portfolio & Status Left | Location Pill Right) -->
+      <div class="hero-enter hero-delay-1 flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 mb-10 sm:mb-12 border-b border-hairline">
+        <!-- Left Group: Portfolio Badge + Academic Status -->
+        <div class="flex flex-wrap items-center gap-3">
+          <span class="inline-flex items-center gap-2 px-3 py-1 bg-sageTint border border-racingGreen/25 text-racingGreen font-mono text-[11px] font-medium uppercase tracking-[0.14em] rounded-sm tabular-nums">
+            <span class="w-1.5 h-1.5 rounded-full bg-racingGreen" aria-hidden="true"></span>
+            PORTFOLIO &mdash; 2026
+          </span>
+          <span class="font-mono text-[11px] uppercase tracking-[0.12em] text-slateMeta tabular-nums">
+            BA LL.B. (HONS.) &middot; 3RD YEAR
+          </span>
+        </div>
+
+        <!-- Right Group: Distinct Location Pill with Crisp Map-Pin SVG -->
+        <div class="inline-flex items-center self-start sm:self-auto gap-2 px-3 py-1.5 bg-stoneSoft border border-hairline rounded-sm text-ink">
+          <svg class="w-3.5 h-3.5 text-racingGreen shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+            <circle cx="12" cy="10" r="3"></circle>
+          </svg>
+          <span class="font-mono text-[11px] tracking-[0.06em] text-ink">Vadodara, Gujarat, India</span>
+        </div>
+      </div>
+
+      <!-- ZONE 2: Hero Main Identity Block -->
+      <div class="max-w-3xl">
+        <h1 class="hero-enter hero-delay-2 font-serif text-[42px] sm:text-[60px] leading-[1.06] tracking-[-0.025em] font-normal text-ink">
+          Manav D. Patel
+        </h1>
+
+        <p class="hero-enter hero-delay-3 mt-4 font-serif italic text-xl sm:text-[26px] leading-[1.35] text-racingGreen">
+          Building commercial legal judgment from courtroom disputes to corporate advisory.
+        </p>
+
+        <p class="hero-enter hero-delay-3 mt-6 text-base sm:text-[17px] leading-[1.7] text-slateMeta max-w-[65ch]">
+          Third-year BA LL.B. (Hons.) student at the Faculty of Law, The Maharaja Sayajirao University of Baroda, combining public-sector in-house legal exposure with active courtroom traineeship. My work spans enterprise litigation tracking, commercial recovery notices, High Court pleadings, and intellectual property advocacy. I am building sustained analytical depth across General Corporate Law, M&amp;A, Insolvency, and Commercial Contracts.
+        </p>
+      </div>
+
+      <!-- ZONE 3: Clearly Separated Areas of Focus Band -->
+      <div class="hero-enter hero-delay-4 mt-10 pt-7 border-t border-hairline">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <p class="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-slateMeta">
+            AREAS OF FOCUS
+          </p>
+          <span class="font-mono text-[11px] text-slateMeta/80">
+            Select an area to inspect skills &darr;
+          </span>
+        </div>
+
+        <div class="flex flex-wrap gap-2.5">
+          <button type="button" onclick="jumpToSkillCategory('corporate')" class="px-3.5 py-2 bg-warmWhite border border-hairline rounded-sm font-mono text-xs text-ink hover:border-racingGreen hover:bg-sageTint/60 hover:text-racingGreen hover:-translate-y-0.5 transition-all">
+            General Corporate
+          </button>
+          <button type="button" onclick="jumpToSkillCategory('corporate')" class="px-3.5 py-2 bg-warmWhite border border-hairline rounded-sm font-mono text-xs text-ink hover:border-racingGreen hover:bg-sageTint/60 hover:text-racingGreen hover:-translate-y-0.5 transition-all">
+            M&amp;A
+          </button>
+          <button type="button" onclick="jumpToSkillCategory('corporate')" class="px-3.5 py-2 bg-warmWhite border border-hairline rounded-sm font-mono text-xs text-ink hover:border-racingGreen hover:bg-sageTint/60 hover:text-racingGreen hover:-translate-y-0.5 transition-all">
+            IBC
+          </button>
+          <button type="button" onclick="jumpToSkillCategory('corporate')" class="px-3.5 py-2 bg-warmWhite border border-hairline rounded-sm font-mono text-xs text-ink hover:border-racingGreen hover:bg-sageTint/60 hover:text-racingGreen hover:-translate-y-0.5 transition-all">
+            Commercial Contracts
+          </button>
+          <button type="button" onclick="jumpToSkillCategory('regulatory')" class="px-3.5 py-2 bg-warmWhite border border-hairline rounded-sm font-mono text-xs text-ink hover:border-racingGreen hover:bg-sageTint/60 hover:text-racingGreen hover:-translate-y-0.5 transition-all">
+            IP &amp; Technology
+          </button>
+          <button type="button" onclick="jumpToSkillCategory('litigation')" class="px-3.5 py-2 bg-warmWhite border border-hairline rounded-sm font-mono text-xs text-ink hover:border-racingGreen hover:bg-sageTint/60 hover:text-racingGreen hover:-translate-y-0.5 transition-all">
+            Dispute Resolution
+          </button>
+        </div>
+      </div>
+
+      <!-- ZONE 4: Primary Action Row -->
+      <div class="hero-enter hero-delay-5 mt-9 flex flex-wrap items-center gap-3.5">
+        <a href="#experience" class="inline-flex items-center gap-2 px-5 py-3 bg-racingGreen text-alabaster font-mono text-xs uppercase tracking-[0.12em] rounded-sm hover:bg-ink transition-colors">
+          View Experience
+          <span aria-hidden="true">&darr;</span>
+        </a>
+        <button type="button" onclick="openCvModal()" class="inline-flex items-center gap-2 px-5 py-3 bg-warmWhite border border-ink text-ink font-mono text-xs uppercase tracking-[0.12em] rounded-sm hover:border-racingGreen hover:text-racingGreen transition-colors">
+          Printable CV
+        </button>
+        <button type="button" onclick="copyEmail()" class="inline-flex items-center gap-2.5 px-4 py-3 bg-stoneSoft border border-hairline text-ink font-mono text-xs rounded-sm hover:border-racingGreen hover:text-racingGreen transition-colors group" title="Click to copy email address">
+          <svg class="w-3.5 h-3.5 text-slateMeta group-hover:text-racingGreen transition-colors shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+            <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+          </svg>
+          <span>manavpatel.esq@outlook.com</span>
+        </button>
+      </div>
+
+      <!-- ZONE 5: 3-Card Proof Highlights Strip -->
+      <div class="hero-enter hero-delay-6 mt-12 sm:mt-14 grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="editorial-card bg-warmWhite border border-hairline rounded-sm p-5">
+          <p class="font-mono text-[11px] uppercase tracking-[0.12em] text-racingGreen mb-2">GAIL (India) Ltd.</p>
+          <p class="font-serif text-xl text-ink leading-snug">500+ Court Matters</p>
+          <p class="text-xs text-slateMeta mt-1.5 leading-relaxed">Kerala case tracking, High Court RoU summaries &amp; live M&amp;A / IBC / contract study.</p>
+        </div>
+
+        <div class="editorial-card bg-warmWhite border border-hairline rounded-sm p-5">
+          <p class="font-mono text-[11px] uppercase tracking-[0.12em] text-racingGreen mb-2">Vadodara District Court</p>
+          <p class="font-serif text-xl text-ink leading-snug">INR 3+ Cr Recovery Notice</p>
+          <p class="text-xs text-slateMeta mt-1.5 leading-relaxed">Multi-tier contractor dispute, Sec. 138 NI Act filings &amp; trademark reply drafting.</p>
+        </div>
+
+        <div class="editorial-card bg-warmWhite border border-hairline rounded-sm p-5">
+          <p class="font-mono text-[11px] uppercase tracking-[0.12em] text-racingGreen mb-2">Dexon Global IP Moot 2026</p>
+          <p class="font-serif text-xl text-ink leading-snug">First Speaker</p>
+          <p class="text-xs text-slateMeta mt-1.5 leading-relaxed">Argued locus standi, copyright ownership, permanent injunction &amp; damages.</p>
+        </div>
+      </div>
+
+      <!-- Subtle Bobbing Scroll Cue -->
+      <div class="mt-9 flex justify-end">
+        <a href="#about" class="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-slateMeta hover:text-racingGreen transition-colors">
+          <span>Scroll</span>
+          <span class="bob-cue" aria-hidden="true">&darr;</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         01 / ABOUT
+         ======================================================================= -->
+    <section id="about" data-section="about" class="py-16 sm:py-24 border-b border-hairline scroll-mt-16">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        <!-- Left Column: Concise Editorial Narrative (7 cols) -->
+        <div class="lg:col-span-7 reveal">
+          <p class="font-mono text-xs uppercase tracking-[0.16em] text-racingGreen mb-3 tabular-nums">01 / About</p>
+          <h2 class="font-serif text-3xl sm:text-[36px] leading-tight tracking-[-0.02em] text-ink mb-7">
+            Profile &amp; Direction
+          </h2>
+
+          <div class="space-y-5 text-base sm:text-[17px] leading-[1.72] text-ink/90 max-w-[62ch]">
+            <p>
+              My practical legal exposure began inside district, civil, and High Court litigation&mdash;working with statutory notices, pleadings, and commercial recovery disputes to observe how contractual obligations and statutory rights are contested in real proceedings. Interning with the legal department of GAIL (India) Limited broadened that lens to enterprise legal operations, infrastructure regulation, and high-volume litigation tracking.
+            </p>
+            <p>
+              Understanding how disputes unfold in courtrooms informs how I approach corporate and commercial law. Effective advisory work depends on anticipating how clauses perform under stress. Across both litigation and in-house environments, I prioritise disciplined statutory research, clean drafting, and commercially practical reasoning.
+            </p>
+            <p>
+              As I progress through the five-year BA LL.B. (Hons.) programme at MSU Baroda, my forward direction centres on General Corporate Advisory, Mergers &amp; Acquisitions, Commercial Contracts, Insolvency &amp; Bankruptcy (IBC), and Intellectual Property &amp; Technology Law&mdash;building readiness for demanding Indian corporate law firms, enterprise legal teams, and international commercial practice.
+            </p>
+          </div>
+        </div>
+
+        <!-- Right Column: Structured Profile Snapshot Card (5 cols) -->
+        <aside class="lg:col-span-5 lg:mt-14 reveal" style="--reveal-delay: 100ms;">
+          <div class="bg-warmWhite border border-hairline rounded-sm p-6 sm:p-7">
+            <div class="flex items-center justify-between pb-4 mb-4 border-b border-hairline">
+              <h3 class="font-mono text-xs font-medium uppercase tracking-[0.14em] text-ink">Profile Snapshot</h3>
+              <span class="font-mono text-[10px] uppercase tracking-[0.12em] px-2 py-0.5 bg-sageTint text-racingGreen rounded-sm">Active</span>
+            </div>
+
+            <dl class="divide-y divide-hairline text-sm">
+              <div class="py-3.5 first:pt-0">
+                <dt class="font-mono text-[10px] uppercase tracking-[0.14em] text-slateMeta mb-1">Institution</dt>
+                <dd class="text-ink font-medium">Faculty of Law, MSU Baroda</dd>
+                <dd class="text-xs text-slateMeta mt-0.5">BA LL.B. (Hons.) &mdash; 3rd Year (Class of 2029)</dd>
+              </div>
+              <div class="py-3.5">
+                <dt class="font-mono text-[10px] uppercase tracking-[0.14em] text-slateMeta mb-1">Current Role</dt>
+                <dd class="text-ink font-medium">Legal Trainee, Vadodara District Court</dd>
+                <dd class="text-xs text-slateMeta mt-0.5">Office of Advocate Yogesh I. Rana (Dec 2024 &ndash; Present)</dd>
+              </div>
+              <div class="py-3.5">
+                <dt class="font-mono text-[10px] uppercase tracking-[0.14em] text-slateMeta mb-1">Location</dt>
+                <dd class="text-ink">Vadodara, Gujarat, India</dd>
+              </div>
+              <div class="py-3.5">
+                <dt class="font-mono text-[10px] uppercase tracking-[0.14em] text-slateMeta mb-1">Direction</dt>
+                <dd class="text-ink leading-relaxed">General Corporate, M&amp;A, IBC, Commercial Contracts, IP &amp; Dispute Resolution</dd>
+              </div>
+              <div class="py-3.5 last:pb-0">
+                <dt class="font-mono text-[10px] uppercase tracking-[0.14em] text-slateMeta mb-1">Email</dt>
+                <dd class="flex items-center justify-between gap-2">
+                  <a href="mailto:manavpatel.esq@outlook.com" class="font-mono text-xs text-racingGreen hover:underline break-all">
+                    manavpatel.esq@outlook.com
+                  </a>
+                  <button type="button" onclick="copyEmail()" class="shrink-0 font-mono text-[10px] uppercase tracking-wider px-2 py-1 bg-stoneSoft border border-hairline rounded-sm text-ink hover:border-racingGreen hover:text-racingGreen transition-colors">
+                    Copy
+                  </button>
+                </dd>
+              </div>
+            </dl>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         02 / EXPERIENCE (Chronological Editorial Dossier)
+         ======================================================================= -->
+    <section id="experience" data-section="experience" class="py-16 sm:py-24 border-b border-hairline scroll-mt-16">
+      <div class="mb-10 sm:mb-14 reveal">
+        <p class="font-mono text-xs uppercase tracking-[0.16em] text-racingGreen mb-3 tabular-nums">02 / Experience</p>
+        <h2 class="font-serif text-3xl sm:text-[36px] leading-tight tracking-[-0.02em] text-ink">
+          Chronological Dossier
+        </h2>
+      </div>
+
+      <div class="border-t border-hairline divide-y divide-hairline">
+
+        <!-- Role 1: GAIL -->
+        <article class="py-8 sm:py-10 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-12 reveal">
+          <div class="lg:col-span-4">
+            <p class="font-mono text-xs font-medium uppercase tracking-[0.12em] text-ink tabular-nums">OCT 2026 &ndash; NOV 2026</p>
+            <p class="font-mono text-[11px] uppercase tracking-[0.1em] text-slateMeta mt-1">Vadodara, Gujarat</p>
+            <span class="inline-block mt-3 font-mono text-[10px] uppercase tracking-[0.12em] px-2.5 py-0.5 bg-sageTint text-racingGreen rounded-sm">
+              In-House PSU Internship
+            </span>
+          </div>
+          <div class="lg:col-span-8">
+            <h3 class="font-serif text-2xl sm:text-[26px] text-ink leading-snug">GAIL (India) Limited</h3>
+            <p class="text-sm font-medium text-slateMeta mt-0.5">Legal Intern</p>
+            <ul class="mt-4 space-y-2.5 text-[15px] sm:text-base leading-[1.68] text-ink/90 list-disc pl-4 marker:text-racingGreen">
+              <li>Tracked and cross-checked 500+ Kerala court cases for hearing dates and advocate appointments, strengthening litigation workflow oversight.</li>
+              <li>Summarised High Court judgments concerning pipeline Right of User (RoU) and land compensation disputes.</li>
+              <li>Drafted Grievance Redressal Committee orders and a formal public grievance reply.</li>
+              <li>Studied land acquisition statutes (P&amp;MP and LARR Acts), M&amp;A, Insolvency and Bankruptcy Code (IBC), and commercial contract clauses including Take-or-Pay and Force Majeure through live matters.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Role 2: Advocate Yogesh I. Rana -->
+        <article class="py-8 sm:py-10 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-12 reveal" style="--reveal-delay: 70ms;">
+          <div class="lg:col-span-4">
+            <p class="font-mono text-xs font-medium uppercase tracking-[0.12em] text-ink tabular-nums">DEC 2024 &ndash; PRESENT</p>
+            <p class="font-mono text-[11px] uppercase tracking-[0.1em] text-slateMeta mt-1">Vadodara District Court</p>
+            <span class="inline-block mt-3 font-mono text-[10px] uppercase tracking-[0.12em] px-2.5 py-0.5 bg-stoneSoft border border-hairline text-ink rounded-sm">
+              Continuing Traineeship
+            </span>
+          </div>
+          <div class="lg:col-span-8">
+            <h3 class="font-serif text-2xl sm:text-[26px] text-ink leading-snug">Office of Advocate Yogesh I. Rana</h3>
+            <p class="text-sm font-medium text-slateMeta mt-0.5">Legal Trainee</p>
+            <ul class="mt-4 space-y-2.5 text-[15px] sm:text-base leading-[1.68] text-ink/90 list-disc pl-4 marker:text-racingGreen">
+              <li>Assisted in a commercial recovery dispute arising from a multi-tier contractor-subcontractor arrangement linked to a public-sector energy infrastructure project; drafted a recovery notice exceeding INR 3 Crores and prepared responses in connected Section 138 NI Act proceedings.</li>
+              <li>Drafted a reply to a trademark infringement legal notice, analysing client positioning under the Trade Marks Act, 1999.</li>
+              <li>Assisted in managing Section 138 Negotiable Instruments Act proceedings, drafting statutory notices, Powers of Attorney, and court filings across civil and criminal litigation processes.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Role 3: Advocate Dhruv K. Dave -->
+        <article class="py-8 sm:py-10 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-12 reveal" style="--reveal-delay: 140ms;">
+          <div class="lg:col-span-4">
+            <p class="font-mono text-xs font-medium uppercase tracking-[0.12em] text-ink tabular-nums">SEP 2025 &ndash; OCT 2025</p>
+            <p class="font-mono text-[11px] uppercase tracking-[0.1em] text-slateMeta mt-1">Ahmedabad, Gujarat</p>
+            <span class="inline-block mt-3 font-mono text-[10px] uppercase tracking-[0.12em] px-2.5 py-0.5 bg-stoneSoft border border-hairline text-slateMeta rounded-sm">
+              High Court &amp; RERA
+            </span>
+          </div>
+          <div class="lg:col-span-8">
+            <h3 class="font-serif text-2xl sm:text-[26px] text-ink leading-snug">Office of Advocate Dhruv K. Dave</h3>
+            <p class="text-sm font-medium text-slateMeta mt-0.5">Legal Intern</p>
+            <ul class="mt-4 space-y-2.5 text-[15px] sm:text-base leading-[1.68] text-ink/90 list-disc pl-4 marker:text-racingGreen">
+              <li>Assisted across criminal, civil, and corporate litigation matters before the Gujarat High Court, Civil Court (Ahmedabad), RERA, and District &amp; Sessions Court, Gandhinagar.</li>
+              <li>Drafted contempt petitions, contempt replies, and anticipatory and regular bail applications; prepared and filed multiple High Court paperbooks.</li>
+              <li>Drafted tenancy lease agreements under the Gujarat Tenancy Act, gaining practical exposure to real estate transactional documentation.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Role 4: Sambhav Initiative -->
+        <article class="py-8 sm:py-10 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-12 reveal" style="--reveal-delay: 210ms;">
+          <div class="lg:col-span-4">
+            <p class="font-mono text-xs font-medium uppercase tracking-[0.12em] text-ink tabular-nums">MAY 2025 &ndash; JUN 2025</p>
+            <p class="font-mono text-[11px] uppercase tracking-[0.1em] text-slateMeta mt-1">Vadodara, Gujarat</p>
+            <span class="inline-block mt-3 font-mono text-[10px] uppercase tracking-[0.12em] px-2.5 py-0.5 bg-stoneSoft border border-hairline text-slateMeta rounded-sm">
+              Policy &amp; Outreach
+            </span>
+          </div>
+          <div class="lg:col-span-8">
+            <h3 class="font-serif text-2xl sm:text-[26px] text-ink leading-snug">Sambhav Initiative (NGO)</h3>
+            <p class="text-sm font-medium text-slateMeta mt-0.5">Legal Intern</p>
+            <ul class="mt-4 space-y-2.5 text-[15px] sm:text-base leading-[1.68] text-ink/90 list-disc pl-4 marker:text-racingGreen">
+              <li>Researched Banking Law, Intellectual Property Rights, and the NDPS Act to support NGO policy reports.</li>
+              <li>Delivered public legal awareness seminars on domestic violence remedies (Kamatibaug, Vadodara) and on Consumer Protection and Cyber Security for Class 9 and 10 students (Vinayak Classes, Vadodara).</li>
+            </ul>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         03 / SKILLS & CORE COMPETENCIES (Visually Distinct, Filterable)
+         ======================================================================= -->
+    <section id="skills" data-section="skills" class="py-16 sm:py-24 border-b border-hairline scroll-mt-16">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 reveal">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-[0.16em] text-racingGreen mb-3 tabular-nums">03 / Skills &amp; Core Competencies</p>
+          <h2 class="font-serif text-3xl sm:text-[36px] leading-tight tracking-[-0.02em] text-ink">
+            Capabilities &amp; Areas of Study
+          </h2>
+          <p class="mt-2.5 text-sm sm:text-base text-slateMeta max-w-[60ch]">
+            Structured by legal domain, clearly distinguishing executed practical exposure from active live-matter study.
+          </p>
+        </div>
+      </div>
+
+      <!-- Interactive Category Filter Pills -->
+      <div class="flex flex-wrap gap-2 mb-8 pb-6 border-b border-hairline reveal" role="tablist" aria-label="Filter competencies by category">
+        <button type="button" data-filter="all" onclick="filterSkills('all')" class="skill-filter-btn px-3.5 py-2 font-mono text-xs uppercase tracking-[0.08em] rounded-sm border transition-all bg-racingGreen text-alabaster border-racingGreen">
+          All
+        </button>
+        <button type="button" data-filter="corporate" onclick="filterSkills('corporate')" class="skill-filter-btn px-3.5 py-2 font-mono text-xs uppercase tracking-[0.08em] rounded-sm border transition-all bg-warmWhite text-ink border-hairline hover:border-racingGreen hover:text-racingGreen">
+          Corporate &amp; Commercial
+        </button>
+        <button type="button" data-filter="regulatory" onclick="filterSkills('regulatory')" class="skill-filter-btn px-3.5 py-2 font-mono text-xs uppercase tracking-[0.08em] rounded-sm border transition-all bg-warmWhite text-ink border-hairline hover:border-racingGreen hover:text-racingGreen">
+          Regulatory &amp; Property
+        </button>
+        <button type="button" data-filter="litigation" onclick="filterSkills('litigation')" class="skill-filter-btn px-3.5 py-2 font-mono text-xs uppercase tracking-[0.08em] rounded-sm border transition-all bg-warmWhite text-ink border-hairline hover:border-racingGreen hover:text-racingGreen">
+          Litigation Support
+        </button>
+        <button type="button" data-filter="advocacy" onclick="filterSkills('advocacy')" class="skill-filter-btn px-3.5 py-2 font-mono text-xs uppercase tracking-[0.08em] rounded-sm border transition-all bg-warmWhite text-ink border-hairline hover:border-racingGreen hover:text-racingGreen">
+          Legal &amp; Advocacy
+        </button>
+      </div>
+
+      <!-- 4 Distinct Competency Cards -->
+      <div id="skills-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+        <!-- Card 1: Corporate & Commercial -->
+        <div data-category="corporate" class="skill-card editorial-card bg-warmWhite border border-hairline rounded-sm p-6 sm:p-7 reveal">
+          <div class="flex flex-wrap items-start justify-between gap-2 pb-4 mb-5 border-b border-hairline">
+            <h3 class="font-serif text-2xl text-ink">Corporate &amp; Commercial</h3>
+            <span class="font-mono text-[10px] uppercase tracking-[0.1em] px-2.5 py-1 bg-sageTint text-racingGreen border border-racingGreen/20 rounded-sm">
+              Active Focus &amp; Live-Matter Study
+            </span>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 bg-stoneSoft/80 border border-hairline text-xs text-ink rounded-sm">Contract Law</span>
+            <span class="px-3 py-1.5 bg-stoneSoft/80 border border-hairline text-xs text-ink rounded-sm">Take-or-Pay Clauses</span>
+            <span class="px-3 py-1.5 bg-stoneSoft/80 border border-hairline text-xs text-ink rounded-sm">Force Majeure</span>
+            <span class="px-3 py-1.5 bg-stoneSoft/80 border border-hairline text-xs text-ink rounded-sm">Mergers &amp; Acquisitions (M&amp;A)</span>
+            <span class="px-3 py-1.5 bg-stoneSoft/80 border border-hairline text-xs text-ink rounded-sm">Insolvency and Bankruptcy Code (IBC)</span>
+            <span class="px-3 py-1.5 bg-stoneSoft/80 border border-hairline text-xs text-ink rounded-sm">Legal Compliance</span>
+          </div>
+        </div>
+
+        <!-- Card 2: Regulatory & Property -->
+        <div data-category="regulatory" class="skill-card editorial-card bg-warmWhite border border-hairline rounded-sm p-6 sm:p-7 reveal" style="--reveal-delay: 80ms;">
+          <div class="flex flex-wrap items-start justify-between gap-2 pb-4 mb-5 border-b border-hairline">
+            <h3 class="font-serif text-2xl text-ink">Regulatory &amp; Property</h3>
+            <span class="font-mono text-[10px] uppercase tracking-[0.1em] px-2.5 py-1 bg-stoneSoft text-ink border border-hairline rounded-sm">
+              Practical Exposure
+            </span>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 bg-stoneSoft/80 border border-hairline text-xs text-ink rounded-sm">Land Acquisition (P&amp;MP &amp; LARR Acts)</span>
+            <span class="px-3 py-1.5 bg-stoneSoft/80 border border-hairline text-xs text-ink rounded-sm">Right of User (RoU)</span>
+            <span class="px-3 py-1.5 bg-stoneSoft/80 border border-hairline text-xs text-ink rounded-sm">Compensation Disputes</span>
+            <span class="px-3 py-1.5 bg-stoneSoft/80 border border-hairline text-xs text-ink rounded-sm">Intellectual Property Rights (Trade Marks Act, 1999)</span>
+            <span class="px-3 py-1.5 bg-stoneSoft/80 border border-hairline text-xs text-ink rounded-sm">Banking Law</span>
+          </div>
+        </div>
+
+        <!-- Card 3: Litigation Support -->
+        <div data-category="litigation" class="skill-card editorial-card bg-warmWhite border border-hairline rounded-sm p-6 sm:p-7 reveal" style="--reveal-delay: 140ms;">
+          <div class="flex flex-wrap items-start justify-between gap-2 pb-4 mb-5 border-b border-hairline">
+            <h3 class="font-serif text-2xl text-ink">Litigation Support</h3>
+            <span class="font-mono text-[10px] uppercase tracking-[0.1em] px-2.5 py-1 bg-stoneSoft text-ink border border-hairline rounded-sm">
+              Practical Exposure
+            </span>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 bg-stoneSoft/80 border border-hairline text-xs text-ink rounded-sm">High-Volume Case Tracking (500+ Matters)</span>
+            <span class="px-3 py-1.5 bg-stoneSoft/80 border border-hairline text-xs text-ink rounded-sm">Court Filings</span>
+            <span class="px-3 py-1.5 bg-stoneSoft/80 border border-hairline text-xs text-ink rounded-sm">High Court Paperbook Preparation</span>
+            <span class="px-3 py-1.5 bg-stoneSoft/80 border border-hairline text-xs text-ink rounded-sm">Contempt Petitions &amp; Replies</span>
+            <span class="px-3 py-1.5 bg-stoneSoft/80 border border-hairline text-xs text-ink rounded-sm">Bail Applications</span>
+            <span class="px-3 py-1.5 bg-stoneSoft/80 border border-hairline text-xs text-ink rounded-sm">Grievance Redressal</span>
+            <span class="px-3 py-1.5 bg-stoneSoft/80 border border-hairline text-xs text-ink rounded-sm">Section 138 NI Act</span>
+          </div>
+        </div>
+
+        <!-- Card 4: Legal & Advocacy -->
+        <div data-category="advocacy" class="skill-card editorial-card bg-warmWhite border border-hairline rounded-sm p-6 sm:p-7 reveal" style="--reveal-delay: 200ms;">
+          <div class="flex flex-wrap items-start justify-between gap-2 pb-4 mb-5 border-b border-hairline">
+            <h3 class="font-serif text-2xl text-ink">Legal &amp; Advocacy</h3>
+            <span class="font-mono text-[10px] uppercase tracking-[0.1em] px-2.5 py-1 bg-ink text-alabaster rounded-sm">
+              Demonstrated Skills
+            </span>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 bg-stoneSoft/80 border border-hairline text-xs text-ink rounded-sm">Legal Research</span>
+            <span class="px-3 py-1.5 bg-stoneSoft/80 border border-hairline text-xs text-ink rounded-sm">Legal Drafting</span>
+            <span class="px-3 py-1.5 bg-stoneSoft/80 border border-hairline text-xs text-ink rounded-sm">Judgment Summarisation</span>
+            <span class="px-3 py-1.5 bg-stoneSoft/80 border border-hairline text-xs text-ink rounded-sm">Oral Arguments &amp; Moot Court</span>
+            <span class="px-3 py-1.5 bg-stoneSoft/80 border border-hairline text-xs text-ink rounded-sm">Lease &amp; Tenancy Agreements</span>
+            <span class="px-3 py-1.5 bg-stoneSoft/80 border border-hairline text-xs text-ink rounded-sm">Public Legal Awareness Seminars</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         04 / SELECTED WORK, MOOT & ANALYTICAL NOTES (Numbered 01–04)
+         ======================================================================= -->
+    <section id="work" data-section="work" class="py-16 sm:py-24 border-b border-hairline scroll-mt-16">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 sm:mb-12 reveal">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-[0.16em] text-racingGreen mb-3 tabular-nums">04 / Selected Work</p>
+          <h2 class="font-serif text-3xl sm:text-[36px] leading-tight tracking-[-0.02em] text-ink">
+            Moot, Drafting &amp; Analytical Notes
+          </h2>
+        </div>
+        <p class="font-mono text-[11px] uppercase tracking-[0.12em] text-slateMeta">
+          Click any row to open dossier &rarr;
+        </p>
+      </div>
+
+      <div class="border-t border-b border-hairline divide-y divide-hairline">
+
+        <!-- 01 -->
+        <button type="button" onclick="openDrawer('work-01')" class="work-row reveal w-full text-left py-6 sm:py-7 px-3 -mx-3 rounded-sm hover:bg-warmWhite transition-colors grid grid-cols-1 md:grid-cols-12 gap-2.5 md:gap-6 items-baseline">
+          <span class="md:col-span-1 font-mono text-xs font-medium text-racingGreen tabular-nums">01</span>
+          <span class="md:col-span-5 font-serif text-xl sm:text-2xl text-ink">Dexon Global IP Law Moot Court Competition, 2026</span>
+          <span class="md:col-span-4 font-mono text-[11px] uppercase tracking-[0.08em] text-slateMeta">First Speaker &middot; Copyright, Injunction &amp; Damages</span>
+          <span class="md:col-span-2 md:text-right font-mono text-xs text-ink">
+            Inspect <span class="work-arrow" aria-hidden="true">&rarr;</span>
+          </span>
+        </button>
+
+        <!-- 02 -->
+        <button type="button" onclick="openDrawer('work-02')" class="work-row reveal w-full text-left py-6 sm:py-7 px-3 -mx-3 rounded-sm hover:bg-warmWhite transition-colors grid grid-cols-1 md:grid-cols-12 gap-2.5 md:gap-6 items-baseline" style="--reveal-delay: 60ms;">
+          <span class="md:col-span-1 font-mono text-xs font-medium text-racingGreen tabular-nums">02</span>
+          <span class="md:col-span-5 font-serif text-xl sm:text-2xl text-ink">Drafting &amp; Procedural Scope Summary</span>
+          <span class="md:col-span-4 font-mono text-[11px] uppercase tracking-[0.08em] text-slateMeta">Strictly Redacted &middot; Notices, Pleadings &amp; Leases</span>
+          <span class="md:col-span-2 md:text-right font-mono text-xs text-ink">
+            Inspect <span class="work-arrow" aria-hidden="true">&rarr;</span>
+          </span>
+        </button>
+
+        <!-- 03 -->
+        <button type="button" onclick="openDrawer('work-03')" class="work-row reveal w-full text-left py-6 sm:py-7 px-3 -mx-3 rounded-sm hover:bg-warmWhite transition-colors grid grid-cols-1 md:grid-cols-12 gap-2.5 md:gap-6 items-baseline" style="--reveal-delay: 120ms;">
+          <span class="md:col-span-1 font-mono text-xs font-medium text-racingGreen tabular-nums">03</span>
+          <span class="md:col-span-5 font-serif text-xl sm:text-2xl text-ink">Working Brief: Take-or-Pay &amp; Force Majeure Risk Allocation</span>
+          <span class="md:col-span-4 font-mono text-[11px] uppercase tracking-[0.08em] text-slateMeta">Analytical Note &middot; Infrastructure Contracts</span>
+          <span class="md:col-span-2 md:text-right font-mono text-xs text-ink">
+            Read Brief <span class="work-arrow" aria-hidden="true">&rarr;</span>
+          </span>
+        </button>
+
+        <!-- 04 -->
+        <button type="button" onclick="openDrawer('work-04')" class="work-row reveal w-full text-left py-6 sm:py-7 px-3 -mx-3 rounded-sm hover:bg-warmWhite transition-colors grid grid-cols-1 md:grid-cols-12 gap-2.5 md:gap-6 items-baseline" style="--reveal-delay: 180ms;">
+          <span class="md:col-span-1 font-mono text-xs font-medium text-racingGreen tabular-nums">04</span>
+          <span class="md:col-span-5 font-serif text-xl sm:text-2xl text-ink">Policy Research &amp; Community Legal Literacy</span>
+          <span class="md:col-span-4 font-mono text-[11px] uppercase tracking-[0.08em] text-slateMeta">Sambhav Initiative &middot; Banking, IPR, NDPS &amp; Seminars</span>
+          <span class="md:col-span-2 md:text-right font-mono text-xs text-ink">
+            Inspect <span class="work-arrow" aria-hidden="true">&rarr;</span>
+          </span>
+        </button>
+
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         05 / EDUCATION & CREDENTIALS
+         ======================================================================= -->
+    <section id="education" data-section="education" class="py-16 sm:py-24 border-b border-hairline scroll-mt-16">
+      <div class="mb-10 sm:mb-12 reveal">
+        <p class="font-mono text-xs uppercase tracking-[0.16em] text-racingGreen mb-3 tabular-nums">05 / Education</p>
+        <h2 class="font-serif text-3xl sm:text-[36px] leading-tight tracking-[-0.02em] text-ink">
+          Education &amp; Credentials
+        </h2>
+      </div>
+
+      <div class="border-t border-b border-hairline divide-y divide-hairline">
+        <!-- MSU Baroda -->
+        <div class="py-7 grid grid-cols-1 lg:grid-cols-12 gap-2 lg:gap-12 reveal">
+          <div class="lg:col-span-4 font-mono text-xs uppercase tracking-[0.12em] text-racingGreen tabular-nums">
+            2024 &ndash; 2029 (EXPECTED)
+          </div>
+          <div class="lg:col-span-8">
+            <h3 class="font-serif text-xl sm:text-2xl text-ink">Faculty of Law, The Maharaja Sayajirao University of Baroda (MSU)</h3>
+            <p class="text-sm sm:text-base text-slateMeta mt-1">BA LL.B. (Hons.) &mdash; Third Year &middot; Vadodara, Gujarat</p>
+          </div>
+        </div>
+
+        <!-- Dexon Certification -->
+        <div class="py-7 grid grid-cols-1 lg:grid-cols-12 gap-2 lg:gap-12 reveal" style="--reveal-delay: 60ms;">
+          <div class="lg:col-span-4 font-mono text-xs uppercase tracking-[0.12em] text-slateMeta tabular-nums">
+            2026
+          </div>
+          <div class="lg:col-span-8">
+            <h3 class="font-serif text-xl sm:text-2xl text-ink">Dexon Global Centre for Legal Studies, Policy Research</h3>
+            <p class="text-sm sm:text-base text-slateMeta mt-1">Certification &mdash; Dexon Global IP Law Moot Court Competition (First Speaker)</p>
+          </div>
+        </div>
+
+        <!-- Sarwa Mangal School -->
+        <div class="py-6 grid grid-cols-1 lg:grid-cols-12 gap-2 lg:gap-12 reveal" style="--reveal-delay: 120ms;">
+          <div class="lg:col-span-4 font-mono text-xs uppercase tracking-[0.12em] text-slateMeta">
+            HIGHER SECONDARY
+          </div>
+          <div class="lg:col-span-8">
+            <h3 class="font-serif text-lg sm:text-xl text-ink">Sarwa Mangal School, Vadodara</h3>
+            <p class="text-sm text-slateMeta mt-0.5">Higher Secondary (Class XII) &middot; GSEB Board</p>
+          </div>
+        </div>
+
+        <!-- Bright Day School -->
+        <div class="py-6 grid grid-cols-1 lg:grid-cols-12 gap-2 lg:gap-12 reveal" style="--reveal-delay: 180ms;">
+          <div class="lg:col-span-4 font-mono text-xs uppercase tracking-[0.12em] text-slateMeta">
+            SECONDARY
+          </div>
+          <div class="lg:col-span-8">
+            <h3 class="font-serif text-lg sm:text-xl text-ink">Bright Day School, Vadodara</h3>
+            <p class="text-sm text-slateMeta mt-0.5">Secondary (Class X) &middot; GSEB Board</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         06 / CONTACT
+         ======================================================================= -->
+    <section id="contact" data-section="contact" class="py-16 sm:py-24 scroll-mt-16">
+      <div class="reveal max-w-2xl">
+        <p class="font-mono text-xs uppercase tracking-[0.16em] text-racingGreen mb-3 tabular-nums">06 / Contact</p>
+        <h2 class="font-serif text-3xl sm:text-[40px] leading-[1.18] tracking-[-0.02em] text-ink">
+          Open to legal internships, research collaborations, and substantive conversations.
+        </h2>
+
+        <!-- Direct Email Band -->
+        <div class="mt-8 pt-8 border-t border-hairline">
+          <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-slateMeta mb-2">Direct Email</p>
+          <div class="flex flex-wrap items-center gap-3.5">
+            <a href="mailto:manavpatel.esq@outlook.com" class="font-serif text-2xl sm:text-[30px] text-ink hover:text-racingGreen transition-colors break-all">
+              manavpatel.esq@outlook.com
+            </a>
+            <button type="button" onclick="copyEmail()" class="px-3.5 py-2 font-mono text-xs uppercase tracking-wider bg-warmWhite border border-hairline text-ink rounded-sm hover:border-racingGreen hover:text-racingGreen transition-colors">
+              Copy Email
+            </button>
+          </div>
+        </div>
+
+        <!-- Professional Links & Printable CV -->
+        <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 font-mono text-xs uppercase tracking-[0.12em]">
+          <a href="https://www.linkedin.com/in/manav7592/" target="_blank" rel="noopener noreferrer" class="editorial-link text-ink hover:text-racingGreen transition-colors py-1">
+            LinkedIn &#8599;
+          </a>
+          <span class="text-hairline" aria-hidden="true">/</span>
+          <button type="button" onclick="openCvModal()" class="editorial-link text-ink hover:text-racingGreen transition-colors py-1">
+            Printable CV Modal
+          </button>
+          <span class="text-hairline" aria-hidden="true">/</span>
+          <span class="text-slateMeta">Vadodara, Gujarat, India</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Editorial Footer -->
+  <footer class="border-t border-hairline bg-stoneSoft/40">
+    <div class="max-w-editorial mx-auto px-5 sm:px-8 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+      <p class="font-mono text-[11px] text-slateMeta">
+        &copy; 2026 Manav D. Patel &middot; Client and matter descriptions are anonymised to preserve confidentiality.
+      </p>
+      <a href="#top" class="font-mono text-[11px] uppercase tracking-[0.14em] text-slateMeta hover:text-racingGreen transition-colors">
+        Back to top &uarr;
+      </a>
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       SLIDE-OVER READING DRAWER (Work 01–04)
+       ========================================================================= -->
+  <div id="drawer-root" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <div id="drawer-backdrop" onclick="closeDrawer()" class="drawer-backdrop fixed inset-0 bg-ink/40 backdrop-blur-[2px]"></div>
+
+    <div class="drawer-panel fixed inset-y-0 right-0 w-full sm:max-w-xl bg-alabaster border-l border-hairline shadow-2xl flex flex-col">
+      <!-- Drawer Header -->
+      <div class="px-6 sm:px-8 py-5 border-b border-hairline flex items-center justify-between bg-alabaster">
+        <span id="drawer-kicker" class="font-mono text-xs uppercase tracking-[0.14em] text-racingGreen"></span>
+        <button type="button" onclick="closeDrawer()" class="px-3 py-1.5 font-mono text-xs uppercase tracking-wider bg-warmWhite border border-hairline rounded-sm text-ink hover:border-racingGreen hover:text-racingGreen transition-colors">
+          &larr; Close / Esc
+        </button>
+      </div>
+
+      <!-- Drawer Body -->
+      <div class="p-6 sm:p-8 overflow-y-auto flex-1">
+        <h3 id="drawer-title" class="font-serif text-2xl sm:text-3xl leading-snug text-ink mb-2"></h3>
+        <p id="drawer-subtitle" class="font-mono text-xs uppercase tracking-[0.1em] text-slateMeta pb-6 border-b border-hairline"></p>
+        <div id="drawer-body" class="mt-6 space-y-5 text-[15px] sm:text-base leading-[1.72] text-ink/90"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       PRINTABLE EXECUTIVE CV MODAL
+       ========================================================================= -->
+  <div id="cv-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="cv-modal-title">
+    <div id="cv-modal-backdrop" onclick="closeCvModal()" class="fixed inset-0 bg-ink/50 backdrop-blur-[2px]"></div>
+
+    <div id="cv-modal-card" class="relative z-10 w-full max-w-3xl max-h-[90vh] overflow-y-auto bg-warmWhite border border-hairline rounded-sm shadow-2xl p-6 sm:p-10">
+      <!-- Modal Top Controls (Hidden when printing) -->
+      <div class="no-print flex flex-wrap items-center justify-between gap-3 pb-5 mb-6 border-b border-hairline">
+        <span class="font-mono text-xs uppercase tracking-[0.14em] text-racingGreen">Executive CV Dossier</span>
+        <div class="flex items-center gap-3">
+          <button type="button" onclick="printCvDossier()" class="px-4 py-1.5 font-mono text-xs uppercase tracking-wider bg-racingGreen text-alabaster rounded-sm hover:bg-ink transition-colors">
+            Print / Save as PDF
+          </button>
+          <button type="button" onclick="closeCvModal()" class="px-3 py-1.5 font-mono text-xs uppercase tracking-wider border border-hairline text-ink rounded-sm hover:border-ink transition-colors">
+            Close
+          </button>
+        </div>
+      </div>
+
+      <!-- Structured Printable CV Content -->
+      <div class="space-y-6 text-sm leading-relaxed text-ink">
+        <div class="border-b border-hairline pb-4">
+          <h2 id="cv-modal-title" class="font-serif text-3xl text-ink">Manav D. Patel</h2>
+          <p class="font-mono text-[11px] tracking-[0.06em] text-slateMeta mt-1.5">
+            Faculty of Law, MSU Baroda &middot; Vadodara, Gujarat, India &middot; manavpatel.esq@outlook.com &middot; linkedin.com/in/manav7592
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-mono text-xs uppercase tracking-[0.14em] text-racingGreen mb-2">Professional Summary</h3>
+          <p class="text-ink/90">
+            Third-year BA LL.B. (Hons.) student at the Faculty of Law, The Maharaja Sayajirao University of Baroda, with legal internships and a continuing traineeship across corporate, commercial, and litigation work. Experience includes a legal internship at GAIL (India) Limited (land acquisition, M&amp;A, IBC, commercial contracts) and drafting commercial recovery notices, Section 138 NI Act filings, and trademark replies at the Vadodara District Court. Interests: General Corporate Law and M&amp;A, Insolvency &amp; Bankruptcy (IBC), Commercial Contracts, Dispute Resolution, and Intellectual Property &amp; Technology Law.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-mono text-xs uppercase tracking-[0.14em] text-racingGreen mb-3">Professional Experience</h3>
+          <div class="space-y-4">
+            <div>
+              <div class="flex flex-wrap justify-between gap-1 font-medium">
+                <span>GAIL (India) Limited &mdash; Legal Intern (Vadodara, Gujarat)</span>
+                <span class="font-mono text-xs text-slateMeta">Oct 2026 &ndash; Nov 2026</span>
+              </div>
+              <ul class="list-disc pl-4 mt-1 space-y-1 text-ink/90">
+                <li>Tracked and cross-checked 500+ Kerala court cases for hearing dates and advocate appointments.</li>
+                <li>Summarised High Court judgments on pipeline Right of User (RoU) and compensation disputes; drafted Grievance Redressal Committee orders and a public grievance reply.</li>
+                <li>Studied land acquisition (P&amp;MP and LARR Acts), M&amp;A, IBC, and commercial contract clauses (Take-or-Pay, Force Majeure) through live matters.</li>
+              </ul>
+            </div>
+
+            <div>
+              <div class="flex flex-wrap justify-between gap-1 font-medium">
+                <span>Office of Advocate Yogesh I. Rana &mdash; Legal Trainee (Vadodara District Court)</span>
+                <span class="font-mono text-xs text-slateMeta">Dec 2024 &ndash; Present</span>
+              </div>
+              <ul class="list-disc pl-4 mt-1 space-y-1 text-ink/90">
+                <li>Assisted in a commercial recovery dispute arising from a multi-tier contractor-subcontractor arrangement linked to a public-sector energy infrastructure project; drafted a recovery notice exceeding INR 3 Crores and prepared responses in connected Section 138 NI Act proceedings.</li>
+                <li>Drafted a reply to a trademark infringement legal notice under the Trade Marks Act, 1999; drafted statutory notices, Power of Attorney, and court filings in Section 138 NI Act proceedings.</li>
+              </ul>
+            </div>
+
+            <div>
+              <div class="flex flex-wrap justify-between gap-1 font-medium">
+                <span>Office of Advocate Dhruv K. Dave &mdash; Legal Intern (Ahmedabad, Gujarat)</span>
+                <span class="font-mono text-xs text-slateMeta">Sep 2025 &ndash; Oct 2025</span>
+              </div>
+              <ul class="list-disc pl-4 mt-1 space-y-1 text-ink/90">
+                <li>Assisted in criminal, civil, and corporate litigation matters before the Gujarat High Court, Civil Court (Ahmedabad), RERA, and District &amp; Sessions Court, Gandhinagar.</li>
+                <li>Drafted contempt petitions/replies, anticipatory and regular bail applications, High Court paperbooks, and tenancy lease agreements under the Gujarat Tenancy Act.</li>
+              </ul>
+            </div>
+
+            <div>
+              <div class="flex flex-wrap justify-between gap-1 font-medium">
+                <span>Sambhav Initiative (NGO) &mdash; Legal Intern (Vadodara, Gujarat)</span>
+                <span class="font-mono text-xs text-slateMeta">May 2025 &ndash; Jun 2025</span>
+              </div>
+              <ul class="list-disc pl-4 mt-1 space-y-1 text-ink/90">
+                <li>Researched Banking Law, Intellectual Property Rights, and the NDPS Act for NGO policy reports; delivered public legal awareness seminars in Vadodara.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="font-mono text-xs uppercase tracking-[0.14em] text-racingGreen mb-2">Moot Court &amp; Education</h3>
+          <ul class="list-disc pl-4 space-y-1.5 text-ink/90">
+            <li><strong>Dexon Global IP Law Moot Court Competition, 2026:</strong> First Speaker; argued Statement of Facts, Issue I (locus standi and copyright ownership), and Issue IV (permanent injunction and damages). Certified by Dexon Global Centre for Legal Studies, Policy Research.</li>
+            <li><strong>Faculty of Law, MSU Baroda:</strong> Pursuing 3rd Year of the BA LL.B. (Hons.) Course (2024 &ndash; 2029 Expected).</li>
+            <li><strong>Sarwa Mangal School, Vadodara:</strong> Higher Secondary (Class XII), GSEB Board.</li>
+            <li><strong>Bright Day School, Vadodara:</strong> Secondary (Class X), GSEB Board.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Monochrome Toast Notification -->
+  <div id="toast-notification" role="status" aria-live="polite" class="fixed bottom-6 right-6 z-50 px-4 py-2.5 bg-ink text-alabaster font-mono text-xs tracking-wider uppercase rounded-sm shadow-lg opacity-0 pointer-events-none translate-y-2 transition-all duration-200">
+    Copied: manavpatel.esq@outlook.com
+  </div>
+
+  <!-- =========================================================================
+       INTERACTIVE SCRIPT: PROGRESS BAR, REVEALS, SCROLL-SPY, FILTERS & DRAWERS
+       ========================================================================= -->
+  <script>
+    const CONTACT_EMAIL = 'manavpatel.esq@outlook.com';
+
+    // -------------------------------------------------------------------------
+    // 1. FIXED READING PROGRESS BAR
+    // -------------------------------------------------------------------------
+    const progressBar = document.getElementById('reading-progress');
+    function updateReadingProgress() {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+      progressBar.style.width = progress + '%';
+    }
+    window.addEventListener('scroll', updateReadingProgress, { passive: true });
+    window.addEventListener('resize', updateReadingProgress, { passive: true });
+
+    // -------------------------------------------------------------------------
+    // 2. SCROLL-TRIGGERED STAGGERED REVEAL WITH FAILSAFE FALLBACK
+    // -------------------------------------------------------------------------
+    const revealElements = Array.from(document.querySelectorAll('.reveal'));
+
+    function revealVisibleImmediately() {
+      const vh = window.innerHeight || 800;
+      revealElements.forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < vh * 0.96) {
+          el.classList.add('is-visible');
+        }
+      });
+    }
+
+    if ('IntersectionObserver' in window) {
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.06, rootMargin: '0px 0px -24px 0px' });
+
+      revealElements.forEach((el) => revealObserver.observe(el));
+      revealVisibleImmediately();
+
+      // Failsafe: ensure no element remains permanently invisible on scroll or short viewports
+      window.addEventListener('scroll', revealVisibleImmediately, { passive: true });
+      setTimeout(() => {
+        revealElements.forEach((el) => el.classList.add('is-visible'));
+      }, 1800);
+    } else {
+      revealElements.forEach((el) => el.classList.add('is-visible'));
+    }
+
+    // -------------------------------------------------------------------------
+    // 3. ACTIVE NAVIGATION SCROLL-SPY
+    // -------------------------------------------------------------------------
+    const spySections = Array.from(document.querySelectorAll('section[data-section]'));
+    const navLinks = Array.from(document.querySelectorAll('a[data-nav-link]'));
+
+    function updateScrollSpy() {
+      const scrollPos = window.scrollY + 140;
+      let currentId = '';
+
+      spySections.forEach((sec) => {
+        if (sec.offsetTop <= scrollPos) {
+          currentId = sec.getAttribute('data-section');
+        }
+      });
+
+      // Highlight Contact when near the bottom of the page
+      if ((window.innerHeight + window.scrollY) >= (document.documentElement.scrollHeight - 40)) {
+        currentId = 'contact';
+      }
+
+      navLinks.forEach((link) => {
+        const target = link.getAttribute('data-nav-link');
+        if (target === currentId) {
+          link.classList.add('nav-active');
+        } else {
+          link.classList.remove('nav-active');
+        }
+      });
+    }
+
+    window.addEventListener('scroll', updateScrollSpy, { passive: true });
+    window.addEventListener('load', updateScrollSpy);
+
+    // -------------------------------------------------------------------------
+    // 4. INTERACTIVE SKILLS FILTERING (With Smooth Animation)
+    // -------------------------------------------------------------------------
+    const skillFilterBtns = Array.from(document.querySelectorAll('.skill-filter-btn'));
+    const skillCards = Array.from(document.querySelectorAll('.skill-card'));
+
+    function filterSkills(category) {
+      // Update active button state
+      skillFilterBtns.forEach((btn) => {
+        const isActive = btn.getAttribute('data-filter') === category;
+        if (isActive) {
+          btn.classList.remove('bg-warmWhite', 'text-ink', 'border-hairline');
+          btn.classList.add('bg-racingGreen', 'text-alabaster', 'border-racingGreen');
+        } else {
+          btn.classList.remove('bg-racingGreen', 'text-alabaster', 'border-racingGreen');
+          btn.classList.add('bg-warmWhite', 'text-ink', 'border-hairline');
+        }
+      });
+
+      // Animate card transitions cleanly
+      skillCards.forEach((card) => {
+        const cardCat = card.getAttribute('data-category');
+        const shouldShow = (category === 'all' || cardCat === category);
+
+        if (shouldShow) {
+          card.classList.remove('hidden');
+          card.classList.add('is-visible');
+          requestAnimationFrame(() => {
+            card.classList.remove('filtering-out');
+          });
+        } else {
+          card.classList.add('filtering-out');
+          setTimeout(() => {
+            // Re-verify state in case user clicked quickly
+            if (card.classList.contains('filtering-out')) {
+              card.classList.add('hidden');
+            }
+          }, 220);
+        }
+      });
+    }
+
+    // Allows Hero Focus pills to smoothly jump to & filter the Skills section
+    function jumpToSkillCategory(category) {
+      const skillsSection = document.getElementById('skills');
+      if (skillsSection) {
+        skillsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        filterSkills(category);
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // 5. ONE-CLICK COPY EMAIL WITH MONOCHROME TOAST (Iframe-safe)
+    // -------------------------------------------------------------------------
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById('toast-notification');
+      toast.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-2', 'pointer-events-none');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2', 'pointer-events-none');
+      }, 2400);
+    }
+
+    function copyEmail() {
+      const tempInput = document.createElement('textarea');
+      tempInput.value = CONTACT_EMAIL;
+      tempInput.setAttribute('readonly', '');
+      tempInput.style.position = 'absolute';
+      tempInput.style.left = '-9999px';
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast('Copied: ' + CONTACT_EMAIL);
+      } catch (err) {
+        showToast('Email: ' + CONTACT_EMAIL);
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    // -------------------------------------------------------------------------
+    // 6. MOBILE SLIDE-OUT NAVIGATION DRAWER
+    // -------------------------------------------------------------------------
+    const mobileDrawerRoot = document.getElementById('mobile-drawer-root');
+
+    function openMobileDrawer() {
+      mobileDrawerRoot.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      requestAnimationFrame(() => {
+        mobileDrawerRoot.classList.add('drawer-open');
+      });
+    }
+
+    function closeMobileDrawer() {
+      mobileDrawerRoot.classList.remove('drawer-open');
+      document.body.style.overflow = '';
+      setTimeout(() => {
+        if (!mobileDrawerRoot.classList.contains('drawer-open')) {
+          mobileDrawerRoot.classList.add('hidden');
+        }
+      }, 300);
+    }
+
+    // -------------------------------------------------------------------------
+    // 7. SLIDE-OVER READING DRAWER (Work 01–04)
+    // -------------------------------------------------------------------------
+    const drawerContent = {
+      'work-01': {
+        kicker: '01 / MOOT COURT ADVOCACY',
+        title: 'Dexon Global IP Law Moot Court Competition, 2026',
+        subtitle: 'FIRST SPEAKER · COPYRIGHT OWNERSHIP, INJUNCTION & DAMAGES',
+        body: `
+          <div class="bg-warmWhite border border-hairline p-4 rounded-sm">
+            <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-racingGreen mb-1">Role &amp; Certification</p>
+            <p class="text-sm text-ink">First Speaker, Counsel for Respondent/Appellant. Certified by the Dexon Global Centre for Legal Studies, Policy Research.</p>
+          </div>
+          <div class="space-y-4">
+            <div>
+              <h4 class="font-mono text-xs uppercase tracking-[0.12em] text-racingGreen mb-1.5">Oral Submissions Delivered</h4>
+              <ul class="list-disc pl-4 space-y-2">
+                <li><strong>Statement of Facts:</strong> Presented the procedural posture and structured factual matrix before the moot bench.</li>
+                <li><strong>Issue I — Locus Standi &amp; Copyright Ownership:</strong> Argued standing thresholds, chain-of-title criteria, and statutory entitlement to sue for infringement.</li>
+                <li><strong>Issue IV — Permanent Injunction &amp; Damages:</strong> Addressed equitable standards for permanent injunctive relief and principles governing quantification of monetary damages.</li>
+              </ul>
+            </div>
+            <div>
+              <h4 class="font-mono text-xs uppercase tracking-[0.12em] text-racingGreen mb-1.5">Key Takeaway</h4>
+              <p>Sharpened structured oral advocacy, bench-question handling, and doctrinal precision in intellectual property remedies.</p>
+            </div>
+          </div>
+        `
+      },
+      'work-02': {
+        kicker: '02 / DRAFTING & PROCEDURAL SCOPE',
+        title: 'Drafting & Procedural Exposure Summary',
+        subtitle: 'STRICTLY REDACTED · COMMERCIAL, IP, LITIGATION & REAL ESTATE',
+        body: `
+          <div class="bg-sageTint/70 border border-racingGreen/25 p-4 rounded-sm text-sm text-ink">
+            <strong class="font-mono text-[10px] uppercase tracking-[0.14em] text-racingGreen block mb-1">Confidentiality &amp; Ethics Note</strong>
+            To maintain strict adherence to client confidentiality and professional ethics, no actual notices, client names, or privileged filings are reproduced publicly. Below is an anonymised scope overview of instruments drafted.
+          </div>
+          <div class="space-y-4">
+            <div>
+              <h4 class="font-mono text-xs uppercase tracking-[0.12em] text-racingGreen mb-1">Commercial Recovery Notices</h4>
+              <p>Drafted a commercial recovery notice exceeding INR 3 Crores in a multi-tier contractor-subcontractor dispute linked to a public-sector energy infrastructure project, along with responses in connected Section 138 NI Act proceedings.</p>
+            </div>
+            <div>
+              <h4 class="font-mono text-xs uppercase tracking-[0.12em] text-racingGreen mb-1">Trademark Infringement Reply</h4>
+              <p>Drafted a structured reply to a trademark infringement notice, evaluating statutory defences and positioning under the Trade Marks Act, 1999.</p>
+            </div>
+            <div>
+              <h4 class="font-mono text-xs uppercase tracking-[0.12em] text-racingGreen mb-1">Litigation Pleadings &amp; High Court Paperbooks</h4>
+              <p>Drafted Section 138 Negotiable Instruments Act statutory notices, Powers of Attorney, contempt petitions and replies, and anticipatory/regular bail applications; compiled and filed paperbooks before the Gujarat High Court.</p>
+            </div>
+            <div>
+              <h4 class="font-mono text-xs uppercase tracking-[0.12em] text-racingGreen mb-1">Transactional &amp; Institutional Instruments</h4>
+              <p>Drafted tenancy lease agreements under the Gujarat Tenancy Act, and Grievance Redressal Committee orders and public grievance responses during in-house PSU internship exposure.</p>
+            </div>
+          </div>
+        `
+      },
+      'work-03': {
+        kicker: '03 / WORKING BRIEF · COMMERCIAL CONTRACTS',
+        title: 'Take-or-Pay & Force Majeure Risk Allocation in Infrastructure Contracts',
+        subtitle: 'ANALYTICAL READING NOTE · INDIAN COMMERCIAL CONTRACT LAW',
+        body: `
+          <p class="text-sm text-slateMeta italic border-l-2 border-racingGreen pl-4">
+            A concise analytical note synthesizing commercial risk-allocation concepts encountered while studying live energy and infrastructure contract frameworks.
+          </p>
+          <div class="space-y-4">
+            <div>
+              <h4 class="font-mono text-xs uppercase tracking-[0.12em] text-racingGreen mb-1.5">1. Commercial Function of Take-or-Pay Clauses</h4>
+              <p>In capital-intensive energy and pipeline projects, suppliers incur substantial upfront infrastructure expenditure. A Take-or-Pay clause allocates volume demand risk to the buyer by requiring payment for a minimum contracted quantity regardless of actual off-take, stabilizing project cash flows and bankability.</p>
+            </div>
+            <div>
+              <h4 class="font-mono text-xs uppercase tracking-[0.12em] text-racingGreen mb-1.5">2. Debt vs. Liquidated Damages under Indian Law</h4>
+              <p>A recurring drafting and enforcement tension under the Indian Contract Act, 1872 is whether a Take-or-Pay sum operates as an enforceable primary debt obligation or triggers scrutiny as a penalty / liquidated damages clause under Section 74. Clear drafting&mdash;incorporating make-up gas or carry-forward rights and tying payment to availability rather than breach&mdash;helps preserve commercial enforceability.</p>
+            </div>
+            <div>
+              <h4 class="font-mono text-xs uppercase tracking-[0.12em] text-racingGreen mb-1.5">3. Interplay with Force Majeure &amp; Section 56</h4>
+              <p>Indian courts interpret express Force Majeure clauses strictly under Section 32 of the Contract Act, leaving little room to invoke Section 56 frustration where the contract already allocates disruption risk. Commercial hardship or price volatility rarely excuses performance unless explicitly drafted into the Force Majeure trigger and notice procedure.</p>
+            </div>
+          </div>
+        `
+      },
+      'work-04': {
+        kicker: '04 / POLICY RESEARCH & OUTREACH',
+        title: 'Policy Research & Community Legal Literacy',
+        subtitle: 'SAMBHAV INITIATIVE (NGO) · VADODARA · MAY – JUN 2025',
+        body: `
+          <div class="space-y-4">
+            <div>
+              <h4 class="font-mono text-xs uppercase tracking-[0.12em] text-racingGreen mb-1.5">Statutory &amp; Policy Research</h4>
+              <p>Conducted structured legislative and policy research supporting NGO reports across three statutory domains:</p>
+              <ul class="list-disc pl-4 mt-2 space-y-1.5">
+                <li><strong>Banking Law:</strong> Regulatory frameworks and consumer-facing remedies.</li>
+                <li><strong>Intellectual Property Rights:</strong> Statutory rights and practical protection mechanisms.</li>
+                <li><strong>NDPS Act:</strong> Statutory provisions and procedural safeguards.</li>
+              </ul>
+            </div>
+            <div>
+              <h4 class="font-mono text-xs uppercase tracking-[0.12em] text-racingGreen mb-1.5">Public Legal Awareness Seminars</h4>
+              <ul class="list-disc pl-4 space-y-2">
+                <li><strong>Domestic Violence Remedies:</strong> Delivered a public legal awareness seminar at Kamatibaug, Vadodara.</li>
+                <li><strong>Consumer Protection &amp; Cyber Security:</strong> Conducted interactive legal literacy sessions for Class 9 and 10 students at Vinayak Classes, Vadodara.</li>
+              </ul>
+            </div>
+          </div>
+        `
+      }
+    };
+
+    const drawerRoot = document.getElementById('drawer-root');
+    const drawerKicker = document.getElementById('drawer-kicker');
+    const drawerTitle = document.getElementById('drawer-title');
+    const drawerSubtitle = document.getElementById('drawer-subtitle');
+    const drawerBody = document.getElementById('drawer-body');
+
+    function openDrawer(key) {
+      const item = drawerContent[key];
+      if (!item) return;
+
+      drawerKicker.textContent = item.kicker;
+      drawerTitle.textContent = item.title;
+      drawerSubtitle.textContent = item.subtitle;
+      drawerBody.innerHTML = item.body;
+
+      drawerRoot.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      requestAnimationFrame(() => {
+        drawerRoot.classList.add('drawer-open');
+      });
+    }
+
+    function closeDrawer() {
+      drawerRoot.classList.remove('drawer-open');
+      document.body.style.overflow = '';
+      setTimeout(() => {
+        if (!drawerRoot.classList.contains('drawer-open')) {
+          drawerRoot.classList.add('hidden');
+        }
+      }, 320);
+    }
+
+    // -------------------------------------------------------------------------
+    // 8. PRINTABLE EXECUTIVE CV MODAL
+    // -------------------------------------------------------------------------
+    const cvModal = document.getElementById('cv-modal');
+
+    function openCvModal() {
+      cvModal.classList.remove('hidden');
+      cvModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCvModal() {
+      cvModal.classList.add('hidden');
+      cvModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function printCvDossier() {
+      document.body.classList.add('printing-cv');
+      window.print();
+      setTimeout(() => {
+        document.body.classList.remove('printing-cv');
+      }, 400);
+    }
+
+    // -------------------------------------------------------------------------
+    // 9. KEYBOARD ACCESSIBILITY (Escape Closes Any Active Overlay)
+    // -------------------------------------------------------------------------
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (!drawerRoot.classList.contains('hidden')) closeDrawer();
+        if (!cvModal.classList.contains('hidden')) closeCvModal();
+        if (!mobileDrawerRoot.classList.contains('hidden')) closeMobileDrawer();
+      }
+    });
+  </script>
+</body>
+</html>
